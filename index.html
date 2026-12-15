@@ -46,6 +46,8 @@
         let isAudioPlaying = false;
         let soundEffectsEnabled = true;
         let audioCtx = null;
+        let bgMelodyTimer = null;
+        let bgMelodyStep = 0;
 
         function getAudioContext() {
             if (!audioCtx) {
@@ -58,6 +60,50 @@
                 audioCtx.resume().catch(() => {});
             }
             return audioCtx;
+        }
+
+        function playSoftMusicBoxNote(freq, duration = 0.7) {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const sliderVal = Number(document.getElementById('volume-slider')?.value ?? 45);
+                const vol = Math.max(0.015, Math.min(0.14, (sliderVal / 100) * 0.11));
+                const now = ctx.currentTime;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0008, now);
+                gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (e) {}
+        }
+
+        function startBuiltInShopMusic() {
+            stopBuiltInShopMusic();
+            // Cute pastel music-box loop (C5, E5, G5, A5, G5, E5, D5, E5)
+            const notes = [523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 659.25];
+            playSoftMusicBoxNote(notes[bgMelodyStep % notes.length], 0.75);
+            bgMelodyStep++;
+            bgMelodyTimer = setInterval(() => {
+                if (!isAudioPlaying || state.mp3Url) return;
+                playSoftMusicBoxNote(notes[bgMelodyStep % notes.length], 0.75);
+                bgMelodyStep++;
+            }, 620);
+        }
+
+        function stopBuiltInShopMusic() {
+            if (bgMelodyTimer) {
+                clearInterval(bgMelodyTimer);
+                bgMelodyTimer = null;
+            }
         }
 
         function playCuteSound(type = 'pop') {
@@ -122,37 +168,60 @@
         function toggleAudio() {
             const player = document.getElementById('bg-mp3-player');
             const icon = document.getElementById('audio-icon');
-            if (!state.mp3Url) {
-                soundEffectsEnabled = !soundEffectsEnabled;
-                if (icon) icon.setAttribute('data-lucide', soundEffectsEnabled ? 'volume-2' : 'volume-x');
-                if (typeof lucide !== 'undefined') lucide.createIcons();
-                if (soundEffectsEnabled) {
-                    playCuteSound('pop');
-                    showToast('เปิดเสียงเอฟเฟกต์กดน่ารักๆ แล้ว ♡', 'success');
+            const slider = document.getElementById('volume-slider');
+            const cleanMp3Url = (state.mp3Url || '').trim();
+
+            if (!cleanMp3Url) {
+                if (isAudioPlaying) {
+                    isAudioPlaying = false;
+                    soundEffectsEnabled = false;
+                    stopBuiltInShopMusic();
+                    if (icon) icon.setAttribute('data-lucide', 'volume-x');
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    showToast('ปิดเพลงและเสียงเอฟเฟกต์ร้านแล้ว');
                 } else {
-                    showToast('ปิดเสียงเอฟเฟกต์ชั่วคราว');
+                    isAudioPlaying = true;
+                    soundEffectsEnabled = true;
+                    if (slider && Number(slider.value) === 0) slider.value = 45;
+                    getAudioContext();
+                    startBuiltInShopMusic();
+                    if (icon) icon.setAttribute('data-lucide', 'volume-2');
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    playCuteSound('success');
+                    showToast('เปิดเพลงกล่องดนตรีของร้านแล้ว ♡', 'success');
                 }
                 return;
             }
-            if (player.src !== state.mp3Url) {
-                player.src = state.mp3Url;
+
+            if (player.src !== cleanMp3Url) {
+                player.src = cleanMp3Url;
             }
             if (isAudioPlaying) {
                 player.pause();
+                stopBuiltInShopMusic();
                 isAudioPlaying = false;
                 soundEffectsEnabled = false;
                 if (icon) icon.setAttribute('data-lucide', 'volume-x');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                showToast('ปิดเพลงร้านแล้ว');
             } else {
                 soundEffectsEnabled = true;
+                if (slider && Number(slider.value) === 0) slider.value = 45;
+                player.volume = Math.max(0.05, Math.min(1, Number(slider?.value ?? 45) / 100));
                 player.play().then(() => {
                     isAudioPlaying = true;
                     if (icon) icon.setAttribute('data-lucide', 'volume-2');
                     if (typeof lucide !== 'undefined') lucide.createIcons();
+                    showToast('กำลังเล่นเพลงของร้าน ♡', 'success');
                 }).catch(() => {
-                    showToast('ไม่สามารถเล่นไฟล์เสียงจากลิงก์นี้ได้', 'error');
+                    // Fallback to built-in music box if MP3 URL is blocked or invalid
+                    isAudioPlaying = true;
+                    startBuiltInShopMusic();
+                    if (icon) icon.setAttribute('data-lucide', 'volume-2');
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    showToast('ลิงก์ MP3 เล่นไม่ได้ จึงเปิดเพลงกล่องดนตรีแทนค่ะ', 'error');
                 });
             }
-            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function handleVolumeChange(val) {
@@ -160,9 +229,14 @@
             const numVal = Number(val);
             if (player) player.volume = Math.max(0, Math.min(1, numVal / 100));
             soundEffectsEnabled = numVal > 0;
+            if (numVal === 0 && isAudioPlaying) {
+                if (player) player.pause();
+                stopBuiltInShopMusic();
+                isAudioPlaying = false;
+            }
             const icon = document.getElementById('audio-icon');
-            if (icon && !isAudioPlaying) {
-                icon.setAttribute('data-lucide', soundEffectsEnabled ? 'volume-2' : 'volume-x');
+            if (icon) {
+                icon.setAttribute('data-lucide', (numVal > 0 || isAudioPlaying) ? 'volume-2' : 'volume-x');
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             }
         }
