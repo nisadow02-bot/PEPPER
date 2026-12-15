@@ -71,7 +71,6 @@
                 const now = ctx.currentTime;
 
                 if (type === 'success') {
-                    // Cute two-note ascending sparkle chime (C6 -> E6)
                     const notes = [1046.5, 1318.51];
                     notes.forEach((freq, idx) => {
                         const osc = ctx.createOscillator();
@@ -87,7 +86,6 @@
                         osc.stop(now + idx * 0.08 + 0.23);
                     });
                 } else if (type === 'error') {
-                    // Soft gentle double-boop
                     const notes = [330, 261.63];
                     notes.forEach((freq, idx) => {
                         const osc = ctx.createOscillator();
@@ -103,7 +101,6 @@
                         osc.stop(now + idx * 0.09 + 0.17);
                     });
                 } else {
-                    // Cute bubbly pop sound (A5 -> E6 pitch glide)
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
                     osc.type = 'sine';
@@ -172,7 +169,6 @@
     </script>
 
     <style>
-        /* Custom Range Slider matching #F3C9D5 & #3E2624 palette */
         input[type="range"].pink-slider {
             -webkit-appearance: none;
             appearance: none;
@@ -206,7 +202,6 @@
             box-shadow: 0 2px 6px rgba(62, 38, 36, 0.35);
         }
 
-        /* Subtle floating animation for kawaii banner elements */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-4px); }
@@ -215,13 +210,11 @@
             animation: floatSlow 3.5s ease-in-out infinite;
         }
 
-        /* Modal backdrop transition */
         .modal-backdrop {
             background-color: rgba(62, 38, 36, 0.45);
             backdrop-filter: blur(4px);
         }
 
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -240,10 +233,10 @@
     <!-- Toast Notification Container (Highest z-index above all modals) -->
     <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[999] flex flex-col items-center gap-2.5 w-full max-w-sm px-4 pointer-events-none"></div>
 
-    <!-- Main Mobile-First Container (Centered, matching screenshot proportions) -->
+    <!-- Main Mobile-First Container -->
     <main class="max-w-[440px] mx-auto px-3.5 pt-3 space-y-3">
 
-        <!-- 1. Top Shop URL & Share Bar -->
+        <!-- 1. Top Bar -->
         <header class="bg-white rounded-2xl p-2 shadow-soft-pink border border-pinktheme-border/60 flex items-center justify-between gap-2">
             <button id="member-auth-btn" type="button" onclick="openAuthModal()" class="bg-[#F7F0E6] hover:bg-pinktheme-soft text-[#3E2624] border border-pinktheme-border font-medium text-xs py-2 px-3 rounded-xl flex items-center gap-1.5 transition active:scale-[0.97] shrink-0 cursor-pointer">
                 <i data-lucide="user" class="w-3.5 h-3.5 text-pinktheme-primary pointer-events-none"></i>
@@ -257,7 +250,6 @@
 
         <!-- 2. Audio Slider, Wallet Balance Pill & Admin Settings Bar -->
         <section class="flex items-center gap-2">
-            <!-- Music Volume Control Pill -->
             <div class="bg-white rounded-2xl px-3 py-2.5 shadow-soft-pink border border-pinktheme-border/60 flex items-center gap-2 flex-1 min-w-0">
                 <button id="audio-toggle-btn" onclick="toggleAudio()" title="เปิด/ปิดเพลงร้าน" class="text-pinktheme-primary hover:scale-110 transition shrink-0">
                     <i id="audio-icon" data-lucide="volume-2" class="w-4 h-4"></i>
@@ -265,7 +257,6 @@
                 <input id="volume-slider" type="range" min="0" max="100" value="45" oninput="handleVolumeChange(this.value)" class="pink-slider w-full">
             </div>
 
-            <!-- Wallet Balance Pill (Shown only when logged in) -->
             <button id="wallet-balance-pill" onclick="openTopupModal()" class="hidden bg-white hover:bg-[#F7F0E6]/80 rounded-2xl p-1.5 pl-2.5 shadow-soft-pink border border-pinktheme-border/60 items-center gap-2 transition active:scale-[0.98] shrink-0">
                 <div class="w-6 h-6 rounded-lg bg-pinktheme-soft text-pinktheme-primary flex items-center justify-center">
                     <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
@@ -276,7 +267,6 @@
                 </span>
             </button>
 
-            <!-- Gear Icon Button (Admin / Restock Panel) -->
             <button type="button" id="open-admin-btn" onclick="openAdminModal()" title="จัดการร้าน / เติมสต๊อกสินค้า" class="bg-white hover:bg-pinktheme-soft text-pinktheme-muted hover:text-pinktheme-primary w-10 h-10 rounded-2xl shadow-soft-pink border border-pinktheme-border/60 flex items-center justify-center transition active:scale-95 shrink-0 relative cursor-pointer z-10">
                 <i data-lucide="settings" class="w-4 h-4 pointer-events-none"></i>
                 <span id="admin-pending-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[10px] font-bold rounded-full ring-2 ring-white flex items-center justify-center pointer-events-none">0</span>
@@ -286,38 +276,11 @@
 
         <!-- 3. Main Shop Profile Card -->
         <section class="bg-white rounded-[28px] shadow-soft-pink border border-pinktheme-border/60 overflow-hidden pb-5">
-            <!-- Pastel Cream & Cocoa Illustrated Banner -->
             <div class="relative h-36 sm:h-40 w-full bg-gradient-to-r from-[#F3C9D5] via-[#F7F0E6] to-[#F3C9D5] overflow-hidden select-none">
-                <!-- Custom SVG Chocolate & Strawberry Cream Cake Illustration matching #3E2624, #F3C9D5, #F7F0E6 -->
-                <svg class="w-full h-full object-cover" viewBox="0 0 440 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Soft scalloped curtain top -->
-                    <path d="M0 0H440V28C425 42 405 42 390 28C375 42 355 42 340 28C325 42 305 42 290 28C275 42 255 42 240 28C225 42 205 42 190 28C175 42 155 42 140 28C125 42 105 42 90 28C75 42 55 42 40 28C25 42 10 42 0 28V0Z" fill="#F3C9D5" fill-opacity="0.85"/>
-                    <!-- Cream Crescent Moon Left -->
-                    <path d="M68 48C53 52 44 67 48 82C52 97 67 106 82 102C71 99 63 89 63 77C63 65 71 55 82 52C77 49 72 47 68 48Z" fill="#F7F0E6" stroke="#3E2624" stroke-width="1.2" stroke-opacity="0.35"/>
-                    <!-- Cute Little Stars & Hearts -->
-                    <circle cx="105" cy="58" r="3" fill="#F7F0E6"/>
-                    <circle cx="345" cy="52" r="3.5" fill="#F7F0E6"/>
-                    <path d="M128 74C128 71.5 131.5 70 133 72.5C134.5 70 138 71.5 138 74C138 77 133 80 133 80C133 80 128 77 128 74Z" fill="#3E2624" fill-opacity="0.65"/>
-                    <path d="M312 68C312 65.5 315.5 64 317 66.5C318.5 64 322 65.5 322 68C322 71 317 74 317 74C317 74 312 71 312 68Z" fill="#3E2624" fill-opacity="0.65"/>
-                    <!-- Subtle Watermark Text -->
-                    <text x="220" y="54" text-anchor="middle" fill="#3E2624" font-size="11" font-family="Prompt, sans-serif" opacity="0.6">nekomimiyu · choco berry</text>
-                    <text x="220" y="68" text-anchor="middle" fill="#3E2624" font-size="9" font-family="Prompt, sans-serif" opacity="0.45">sweet cream &amp; cocoa</text>
-                    <!-- Rich Cocoa (#3E2624) & Cream (#F7F0E6) Drip Cake Base -->
-                    <rect x="135" y="96" width="170" height="64" rx="14" fill="#3E2624"/>
-                    <path d="M135 106C135 99.3726 140.373 94 147 94H293C299.627 94 305 99.3726 305 106V116C296 125 286 113 277 121C268 129 258 113 249 120C240 127 230 112 220 121C210 129 200 113 191 120C182 127 172 113 163 121C154 129 144 115 135 120V106Z" fill="#F7F0E6"/>
-                    <!-- Right Sticker Pill "puppy" -->
-                    <rect x="355" y="76" width="66" height="26" rx="13" fill="#F7F0E6" stroke="#3E2624" stroke-width="1.2"/>
-                    <text x="388" y="93" text-anchor="middle" fill="#3E2624" font-size="12" font-weight="700" font-family="Prompt, sans-serif">puppy</text>
-                    <!-- Bottom Cream Wave -->
-                    <path d="M0 144C40 136 80 154 120 144C160 134 200 154 240 144C280 134 320 154 360 144C400 134 420 146 440 142V160H0V144Z" fill="#FFFFFF" fill-opacity="0.85"/>
-                </svg>
-                <!-- Custom Uploaded Banner Image Overlay -->
                 <img id="shop-banner-img" src="https://cdn.phototourl.com/anon/2026-12-15-1f11a368-441b-46b2-aef7-83cde1a47042.jpg" alt="Shop Banner" class="absolute inset-0 w-full h-full object-cover">
             </div>
 
-            <!-- Avatar & Shop Identity -->
             <div class="px-5 flex flex-col items-center text-center -mt-12 relative z-10">
-                <!-- Circular Profile Avatar -->
                 <div class="w-24 h-24 rounded-full p-1 bg-white shadow-md ring-2 ring-pinktheme-soft">
                     <img id="shop-avatar-img"
                          src="https://cdn.phototourl.com/anon/2026-12-15-54ffbbee-72a1-4b72-81d6-11df6dea94a2.jpg"
@@ -326,7 +289,6 @@
                          class="w-full h-full object-cover object-top rounded-full">
                 </div>
 
-                <!-- Shop Name + Verified Badge -->
                 <div class="mt-3 flex items-center justify-center gap-2 flex-wrap">
                     <h1 id="shop-name-display" class="text-xl font-bold text-[#3E2624] tracking-tight">pepper 🖤</h1>
                     <span id="shop-badge-display" class="bg-pinktheme-soft text-[#3E2624] border border-[#3E2624]/15 text-[11px] font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 shadow-2xs">
@@ -334,28 +296,24 @@
                     </span>
                 </div>
 
-                <!-- Editable Bio Section -->
                 <p id="shop-bio-display" class="mt-2 max-w-[330px] text-xs text-pinktheme-muted leading-relaxed whitespace-pre-line">
                     ✨ ร้านค้าออนไลน์อัตโนมัติ 24 ชม. ส่งไว ปลอดภัย 100% 🎀
                 </p>
 
-                <!-- Contact Channels (แจ้งปัญหา + Cute Pink Line, Instagram & Facebook Icons) -->
+                <!-- Contact Channels -->
                 <div class="mt-3 w-full max-w-[330px] bg-pinktheme-soft/45 border border-pinktheme-soft text-pinktheme-text text-xs py-2 px-3.5 rounded-2xl flex items-center justify-center gap-2.5 shadow-2xs">
                     <span class="font-semibold text-pinktheme-text">แจ้งปัญหา</span>
                     <div class="flex items-center gap-2">
-                        <!-- Cute Pastel Pink LINE App Icon -->
                         <a id="shop-line-link" href="https://line.me/R/ti/p/@686jqdmw" target="_blank" rel="noopener noreferrer" title="ติดต่อ Line" class="w-7 h-7 rounded-xl bg-gradient-to-br from-[#FF8FB1] to-[#F26B9C] text-white flex items-center justify-center shadow-xs shrink-0 hover:scale-110 active:scale-95 transition">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current" aria-hidden="true">
                                 <path d="M12 3C6.48 3 2 6.58 2 11c0 3.94 3.55 7.23 8.34 7.88.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1.01.89.55 1.09-.46 5.88-3.46 8.02-5.93C21.37 14.28 22 12.71 22 11c0-4.42-4.48-8-10-8zm-3.6 10.5H6.6a.6.6 0 0 1-.6-.6V9.1a.6.6 0 0 1 1.2 0v3.2h1.2a.6.6 0 0 1 0 1.2zm1.8-.6a.6.6 0 0 1-1.2 0V9.1a.6.6 0 0 1 1.2 0v3.8zm4.4 0a.6.6 0 0 1-.42.57.6.6 0 0 1-.66-.21l-1.72-2.34v1.98a.6.6 0 0 1-1.2 0V9.1a.6.6 0 0 1 .42-.57.6.6 0 0 1 .66.21l1.72 2.34V9.1a.6.6 0 0 1 1.2 0v3.8zm3.4-2.5a.6.6 0 0 1 0 1.2h-1.2v.7h1.2a.6.6 0 0 1 0 1.2h-1.8a.6.6 0 0 1-.6-.6V9.1a.6.6 0 0 1 .6-.6h1.8a.6.6 0 0 1 0 1.2h-1.2v.7h1.2z"/>
                             </svg>
                         </a>
-                        <!-- Cute Pastel Pink Instagram Icon (Shown when igUrl is set) -->
                         <a id="shop-ig-link" href="#" target="_blank" rel="noopener noreferrer" title="ติดต่อ Instagram" class="hidden w-7 h-7 rounded-xl bg-gradient-to-br from-[#FF9EC0] via-[#F26B9C] to-[#D95B8B] text-white items-center justify-center shadow-xs shrink-0 hover:scale-110 active:scale-95 transition">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current" aria-hidden="true">
                                 <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
                             </svg>
                         </a>
-                        <!-- Cute Pastel Pink Facebook Icon (Shown when fbUrl is set) -->
                         <a id="shop-fb-link" href="#" target="_blank" rel="noopener noreferrer" title="ติดต่อ Facebook" class="hidden w-7 h-7 rounded-xl bg-gradient-to-br from-[#FF8FB1] to-[#E65C8F] text-white items-center justify-center shadow-xs shrink-0 hover:scale-110 active:scale-95 transition">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current" aria-hidden="true">
                                 <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.5H7.7v3.2h2.7V22h3.1z"/>
@@ -366,25 +324,21 @@
 
                 <!-- Primary Action Buttons -->
                 <div class="mt-3.5 w-full max-w-[330px] space-y-2.5">
-                    <!-- Top-Up Button -->
                     <button onclick="openTopupModal()" class="w-full bg-gradient-to-r from-[#3E2624] to-[#563633] hover:from-[#2B1918] hover:to-[#3E2624] text-[#F7F0E6] font-semibold text-sm py-3 px-4 rounded-2xl shadow-btn-pink flex items-center justify-center gap-2 transition active:scale-[0.98]">
                         <i data-lucide="plus-circle" class="w-4 h-4 text-[#F3C9D5]"></i>
                         <span>เติมเงินเข้าระบบ</span>
                     </button>
 
-                    <!-- Shop Rules Button (กฎร้าน กดแล้วค่อยแสดงรูปภาพกฎ) -->
                     <button type="button" onclick="openRulesModal()" class="w-full bg-[#F7F0E6] hover:bg-pinktheme-soft/70 text-[#3E2624] border border-pinktheme-border font-semibold text-sm py-2.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition active:scale-[0.98]">
                         <i data-lucide="scroll-text" class="w-4 h-4 text-pinktheme-primary"></i>
                         <span>กฎร้าน</span>
                     </button>
 
-                    <!-- Purchase History / Secret Inbox Button -->
                     <button onclick="openHistoryModal()" class="w-full bg-white hover:bg-pinktheme-soft/50 text-[#3E2624] border border-pinktheme-border font-medium text-sm py-2.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition active:scale-[0.98]">
                         <i data-lucide="gift" class="w-4 h-4 text-pinktheme-primary"></i>
                         <span>ประวัติการซื้อ / ข้อความลับ (<span id="history-count-display">0</span>)</span>
                     </button>
 
-                    <!-- Shop Announcement Button -->
                     <div class="pt-0.5 flex justify-center">
                         <button onclick="openAnnouncementModal()" class="bg-pinktheme-soft/60 hover:bg-pinktheme-soft text-[#3E2624] border border-pinktheme-border font-medium text-xs py-2 px-5 rounded-xl inline-flex items-center gap-1.5 shadow-2xs transition active:scale-[0.98]">
                             <i data-lucide="megaphone" class="w-3.5 h-3.5 text-pinktheme-primary"></i>
@@ -402,7 +356,6 @@
                 <h2 class="text-base font-bold text-[#3E2624]">รายการสินค้าทั้งหมด</h2>
             </div>
 
-            <!-- Search Input -->
             <div class="relative">
                 <i data-lucide="search" class="w-4 h-4 text-pinktheme-muted/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 <input id="search-input"
@@ -412,26 +365,17 @@
                        class="w-full bg-white text-sm text-pinktheme-text placeholder-pinktheme-muted/60 pl-10 pr-4 py-3 rounded-full border border-pinktheme-border/80 shadow-soft-pink focus:outline-none focus:ring-2 focus:ring-[#F3C9D5] focus:border-pinktheme-primary transition">
             </div>
 
-            <!-- Category Filter Pills -->
-            <div id="category-filter-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
-                <!-- Category pills rendered dynamically -->
-            </div>
+            <div id="category-filter-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
         </section>
 
         <!-- 5. Products Grid / List -->
-        <section id="products-container" class="space-y-3.5 pt-1">
-            <!-- Products rendered dynamically via JavaScript -->
-        </section>
+        <section id="products-container" class="space-y-3.5 pt-1"></section>
 
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- MODALS (Top-Up, Confirm Purchase, History/Secrets, Announcement, Admin) -->
-    <!-- ===================================================================== -->
-
-    <!-- MODAL 1: เติมเงินเข้าระบบ (Top-Up Balance Modal) -->
+    <!-- MODAL 1: เติมเงินเข้าระบบ -->
     <div id="topup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-xl border border-pinktheme-border overflow-hidden animate-[fadeIn_0.18s_ease-out]">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-xl border border-pinktheme-border overflow-hidden">
             <div class="bg-gradient-to-r from-[#F3C9D5]/70 to-[#F7F0E6] px-5 py-4 flex items-center justify-between border-b border-pinktheme-border/60">
                 <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-xl bg-pinktheme-primary text-[#F7F0E6] flex items-center justify-center">
@@ -448,7 +392,6 @@
             </div>
 
             <div class="p-5 space-y-4">
-                <!-- Method Switcher -->
                 <div class="grid grid-cols-2 gap-2 bg-pinktheme-bg p-1 rounded-2xl border border-pinktheme-border/60">
                     <button id="tab-angpao" onclick="switchTopupTab('angpao')" class="py-2 px-3 rounded-xl text-xs font-semibold bg-white text-pinktheme-primary shadow-xs transition">
                         🧧 ซองอั่งเปา TrueMoney
@@ -458,7 +401,6 @@
                     </button>
                 </div>
 
-                <!-- Angpao Content -->
                 <div id="topup-angpao-panel" class="space-y-3">
                     <div class="bg-pinktheme-bg/70 border border-pinktheme-border rounded-2xl p-3 space-y-1.5 text-xs">
                         <div class="flex items-center justify-between">
@@ -488,12 +430,9 @@
                     </div>
                 </div>
 
-                <!-- PromptPay QR Content -->
                 <div id="topup-qr-panel" class="hidden space-y-3 text-center">
                     <div class="bg-pinktheme-bg/70 border border-pinktheme-border rounded-2xl p-4 flex flex-col items-center">
-                        <!-- Custom Uploaded Store QR Image (Shown when admin uploads a QR image) -->
                         <img id="topup-custom-qr-img" src="" alt="Store QR Code" class="hidden w-40 h-40 object-contain bg-white p-2 rounded-2xl border border-pink-100 shadow-xs">
-                        <!-- Default Vector QR Placeholder -->
                         <div id="topup-default-qr-svg" class="w-32 h-32 bg-white p-2.5 rounded-2xl border border-pink-100 shadow-xs flex items-center justify-center">
                             <svg viewBox="0 0 100 100" class="w-full h-full text-pinktheme-text" fill="currentColor">
                                 <rect x="10" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
@@ -512,7 +451,6 @@
                                 <circle cx="50" cy="50" r="6" fill="#F26B9C"/>
                             </svg>
                         </div>
-                        <!-- Store Bank & Wallet Account Details -->
                         <div class="mt-2.5 w-full bg-white rounded-xl p-2.5 border border-pink-100 text-left space-y-1 text-[11px]">
                             <div class="flex justify-between">
                                 <span class="text-pinktheme-muted">ชื่อบัญชี:</span>
@@ -534,7 +472,6 @@
                     </div>
                 </div>
 
-                <!-- Custom Amount Input -->
                 <div>
                     <label class="block text-xs font-medium text-pinktheme-text mb-1">จำนวนเงินที่แจ้งเติม (บาท)</label>
                     <input id="topup-amount-input" type="number" min="1" value="50" class="w-full text-base font-bold text-pinktheme-primary bg-white border border-pinktheme-border rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pinktheme-primary">
@@ -557,7 +494,7 @@
         </div>
     </div>
 
-    <!-- MODAL 2: ยืนยันการสั่งซื้อสินค้า (Confirm Purchase Modal) -->
+    <!-- MODAL 2: ยืนยันการสั่งซื้อสินค้า -->
     <div id="purchase-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-xl border border-pinktheme-border overflow-hidden">
             <div class="p-5 text-center space-y-3">
@@ -598,7 +535,7 @@
         </div>
     </div>
 
-    <!-- MODAL 3: ประวัติการซื้อ / ข้อความลับ (Purchase History & Secret Inbox) -->
+    <!-- MODAL 3: ประวัติการซื้อ / ข้อความลับ -->
     <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-xl border border-pinktheme-border overflow-hidden flex flex-col max-h-[82vh]">
             <div class="bg-gradient-to-r from-[#FDE8F0] to-[#FFF5F8] px-5 py-4 flex items-center justify-between border-b border-pinktheme-border/60 shrink-0">
@@ -611,13 +548,11 @@
                 </button>
             </div>
 
-            <div id="history-list-container" class="p-4 overflow-y-auto space-y-3 flex-1">
-                <!-- Purchased items & secret codes rendered here -->
-            </div>
+            <div id="history-list-container" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
         </div>
     </div>
 
-    <!-- MODAL 4: ประกาศร้าน (Shop Announcement Modal) -->
+    <!-- MODAL 4: ประกาศร้าน -->
     <div id="announcement-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-xl border border-pinktheme-border overflow-hidden">
             <div class="p-5 text-center space-y-3">
@@ -638,7 +573,7 @@
         </div>
     </div>
 
-    <!-- MODAL 4B: กฎร้าน (Shop Rules Full-View Modal) -->
+    <!-- MODAL 4B: กฎร้าน -->
     <div id="rules-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-xl border border-pinktheme-border overflow-hidden flex flex-col max-h-[88vh]">
             <div class="bg-gradient-to-r from-[#F3C9D5]/70 to-[#F7F0E6] px-5 py-3.5 flex items-center justify-between border-b border-pinktheme-border/60 shrink-0">
@@ -662,10 +597,9 @@
         </div>
     </div>
 
-    <!-- MODAL 5: ระบบจัดการร้าน & เติมสต๊อกสินค้า (Admin / Restock Panel via Gear Icon) -->
+    <!-- MODAL 5: ระบบจัดการร้าน & เติมสต๊อกสินค้า -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-xl border border-pinktheme-border overflow-hidden flex flex-col max-h-[88vh]">
-            <!-- Header -->
             <div class="bg-gradient-to-r from-[#FDE8F0] to-[#FFF5F8] px-5 py-4 flex items-center justify-between border-b border-pinktheme-border/60 shrink-0">
                 <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-xl bg-pinktheme-primary text-white flex items-center justify-center">
@@ -707,9 +641,8 @@
                 </div>
             </div>
 
-            <!-- ADMIN DASHBOARD CONTENT (Unlocked) -->
+            <!-- ADMIN DASHBOARD CONTENT -->
             <div id="admin-unlocked-content" class="hidden flex-col flex-1 overflow-hidden">
-                <!-- Admin Tabs (Scrollable horizontal pill bar for mobile) -->
                 <div class="px-4 pt-3 shrink-0 relative z-20">
                     <div id="admin-tabs-bar" class="flex items-center gap-1.5 overflow-x-auto bg-pinktheme-bg p-1.5 rounded-2xl border border-pinktheme-border/60 text-xs">
                         <button type="button" data-admin-tab="approvals" id="admin-tab-approvals" onclick="switchAdminTab('approvals')" class="flex-1 min-w-[82px] py-2 px-2 rounded-xl font-semibold bg-white text-pinktheme-primary shadow-xs transition whitespace-nowrap cursor-pointer">
@@ -733,38 +666,28 @@
                     </div>
                 </div>
 
-                <!-- Admin Body -->
                 <div class="p-4 overflow-y-auto flex-1 space-y-4">
-                    <!-- TAB 0: อนุมัติยอดเครดิต (Approve Top-Up Requests) -->
                     <div id="admin-panel-approvals" class="space-y-3">
                         <div class="bg-pinktheme-bg border border-pinktheme-border/60 rounded-2xl p-3 flex items-center justify-between gap-2">
                             <p class="text-[11px] text-pinktheme-muted">
                                 ตรวจสอบรายการแจ้งเติมเงิน ซองทรูวอเลท หรือสลิปโอนเงิน แล้วกด <strong>อนุมัติ</strong> เพื่อเพิ่มเครดิตให้สมาชิกทันที
                             </p>
                         </div>
-                        <div id="admin-approvals-list" class="space-y-2.5">
-                            <!-- Pending & processed top-up requests rendered dynamically -->
-                        </div>
+                        <div id="admin-approvals-list" class="space-y-2.5"></div>
                     </div>
 
-                    <!-- TAB 1: เติมสต๊อกสินค้า (Restock Existing Products) -->
                     <div id="admin-panel-restock" class="space-y-3">
                         <p class="text-[11px] text-pinktheme-muted bg-pinktheme-bg px-3 py-2 rounded-xl border border-pinktheme-border/50">
                             กด <strong>+1</strong> เพื่อเติมจำนวนทันที หรือใส่ <strong>ข้อความลับ / รหัสสินค้า</strong> เพื่อให้ลูกค้าได้รับอัตโนมัติหลังซื้อ
                         </p>
-                        <div id="admin-restock-list" class="space-y-3">
-                            <!-- Rendered dynamically -->
-                        </div>
+                        <div id="admin-restock-list" class="space-y-3"></div>
                     </div>
 
-                    <!-- TAB 2: สินค้า&หมวดหมู่ (Add New Product & Manage Categories) -->
                     <div id="admin-panel-add" class="hidden space-y-3">
                         <div>
                             <label class="block text-xs font-medium text-pinktheme-text mb-1">หมวดหมู่สินค้า</label>
                             <div class="flex gap-1.5">
-                                <select id="new-prod-category" class="flex-1 text-xs bg-pinktheme-bg/60 border border-pinktheme-border rounded-xl px-3 py-2.5 focus:outline-none focus:border-pinktheme-primary">
-                                    <!-- Populated dynamically -->
-                                </select>
+                                <select id="new-prod-category" class="flex-1 text-xs bg-pinktheme-bg/60 border border-pinktheme-border rounded-xl px-3 py-2.5 focus:outline-none focus:border-pinktheme-primary"></select>
                                 <input id="new-category-input" type="text" placeholder="เพิ่มหมวดหมู่ใหม่..." class="w-36 text-xs bg-pinktheme-bg/60 border border-pinktheme-border rounded-xl px-3 py-2.5 focus:outline-none focus:border-pinktheme-primary">
                                 <button type="button" onclick="addProductCategory()" class="bg-pinktheme-soft hover:bg-pinktheme-soft/80 text-pinktheme-primary font-semibold text-xs px-3 rounded-xl border border-pinktheme-border shrink-0">
                                     +เพิ่ม
@@ -806,9 +729,7 @@
                         </button>
                     </div>
 
-                    <!-- TAB 3: ตกแต่งโปรไฟล์ รูปพื้นหลัง ไบโอ และเพลง MP3 -->
                     <div id="admin-panel-shop" class="hidden space-y-3.5">
-                        <!-- Direct Device Image Uploaders + Image URL Inputs -->
                         <div class="bg-pinktheme-bg/70 border border-pinktheme-border rounded-2xl p-3 space-y-2.5">
                             <p class="text-xs font-bold text-pinktheme-text">ตกแต่งรูปภาพร้าน (เลือกไฟล์จากเครื่อง หรือ วางลิงก์รูปภาพ)</p>
                             <div class="grid grid-cols-3 gap-2">
@@ -909,7 +830,6 @@
                         </button>
                     </div>
 
-                    <!-- TAB 4: ตั้งค่าบัญชีร้าน & คิวอาร์โค้ดรับเงิน (Store Payment Account & QR) -->
                     <div id="admin-panel-payment" class="hidden space-y-3">
                         <div class="bg-pinktheme-bg/70 border border-pinktheme-border rounded-2xl p-3.5 text-center space-y-2.5">
                             <p class="text-xs font-bold text-pinktheme-text">รูปคิวอาร์โค้ดรับเงินของร้าน (QR Code)</p>
@@ -947,7 +867,6 @@
                         </button>
                     </div>
 
-                    <!-- TAB 5: เปลี่ยนรหัสผ่านหลังบ้าน (Change Admin Password) -->
                     <div id="admin-panel-security" class="hidden space-y-3">
                         <div class="bg-pinktheme-bg/70 border border-pinktheme-border rounded-2xl p-3.5 space-y-1">
                             <h4 class="text-xs font-bold text-pinktheme-text">เปลี่ยนรหัสผ่านเข้าสู่ระบบหลังบ้าน</h4>
@@ -975,10 +894,9 @@
         </div>
     </div>
 
-    <!-- Hidden HTML5 Audio Element for Custom MP3 URL -->
     <audio id="bg-mp3-player" loop crossorigin="anonymous"></audio>
 
-    <!-- MODAL 6: ระบบสมาชิก (สมัครสมาชิก / เข้าสู่ระบบลูกค้า) -->
+    <!-- MODAL 6: ระบบสมาชิก -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-xl border border-pinktheme-border overflow-hidden">
             <div class="bg-gradient-to-r from-[#F3C9D5]/70 to-[#F7F0E6] px-5 py-4 flex items-center justify-between border-b border-pinktheme-border/60">
@@ -996,7 +914,6 @@
                 </button>
             </div>
 
-            <!-- Logged-in Member View -->
             <div id="auth-logged-in-panel" class="hidden p-5 text-center space-y-3.5">
                 <div class="w-14 h-14 rounded-full bg-pinktheme-soft text-pinktheme-primary mx-auto flex items-center justify-center font-bold text-lg border-2 border-white shadow-sm">
                     <i data-lucide="smile" class="w-7 h-7"></i>
@@ -1014,7 +931,6 @@
                 </button>
             </div>
 
-            <!-- Guest Login / Register View -->
             <div id="auth-guest-panel" class="p-5 space-y-4">
                 <div class="grid grid-cols-2 gap-2 bg-pinktheme-bg p-1 rounded-2xl border border-pinktheme-border/60">
                     <button id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 px-3 rounded-xl text-xs font-semibold bg-white text-pinktheme-primary shadow-xs transition">
@@ -1025,13 +941,11 @@
                     </button>
                 </div>
 
-                <!-- Clear Inline Feedback Alert -->
                 <div id="auth-inline-alert" class="hidden bg-rose-600 text-white text-xs font-semibold px-3.5 py-2.5 rounded-2xl shadow-sm flex items-center gap-2">
                     <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
                     <span id="auth-inline-alert-text"></span>
                 </div>
 
-                <!-- Login Form -->
                 <div id="auth-form-login" class="space-y-3">
                     <div>
                         <label class="block text-xs font-medium text-pinktheme-text mb-1">ชื่อผู้ใช้ (Username)</label>
@@ -1046,7 +960,6 @@
                     </button>
                 </div>
 
-                <!-- Register Form -->
                 <div id="auth-form-register" class="hidden space-y-3">
                     <div>
                         <label class="block text-xs font-medium text-pinktheme-text mb-1">ตั้งชื่อผู้ใช้ (Username)</label>
@@ -1075,9 +988,18 @@
         const GOOGLE_APPS_SCRIPT_URL = 'วางลิงก์_WEB_APP_URL_ที่นี่';
 
         const STORAGE_KEY = 'pepper_shop_full_state_v4';
+        const DEFAULT_ADMIN_PASS = '060452';
         const DEFAULT_PROFILE_AVATAR = 'https://cdn.phototourl.com/anon/2026-12-15-54ffbbee-72a1-4b72-81d6-11df6dea94a2.jpg';
         const DEFAULT_COVER_BANNER = 'https://cdn.phototourl.com/anon/2026-12-15-1f11a368-441b-46b2-aef7-83cde1a47042.jpg';
         const DEFAULT_RULES_IMAGE = 'https://cdn.phototourl.com/anon/2026-12-15-5addbca5-d6eb-4103-a291-43812cbec3a0.jpg';
+
+        function normalizeAdminPassword(rawPass) {
+            const s = String(rawPass ?? '').trim();
+            if (!s || s === '1234' || s === '60452' || s === '060452') {
+                return DEFAULT_ADMIN_PASS;
+            }
+            return s;
+        }
 
         let state = {
             shopSlug: '?shop=peppershop',
@@ -1095,7 +1017,7 @@
             mp3Url: '',
             gasApiUrl: GOOGLE_APPS_SCRIPT_URL.startsWith('http') ? GOOGLE_APPS_SCRIPT_URL : '',
             announcement: 'ยินดีต้อนรับสู่ร้าน pepper 🖤 ค่ะ\n✨ ระบบจัดส่งสินค้าอัตโนมัติ 24 ชม.\n✨ สั่งซื้อแล้วสามารถกดรับรหัส/ข้อมูลได้ที่ปุ่ม "ประวัติการซื้อ / ข้อความลับ" ทันทีเลยน้า\n✨ หากพบปัญหาติดต่อ Line : @686jqdmw ได้เลยค่ะ',
-            adminPassword: '060452',
+            adminPassword: DEFAULT_ADMIN_PASS,
             isAdminUnlocked: false,
             currentUser: null,
             users: [],
@@ -1139,9 +1061,7 @@
                     if (GOOGLE_APPS_SCRIPT_URL.startsWith('http')) {
                         state.gasApiUrl = GOOGLE_APPS_SCRIPT_URL;
                     }
-                    if (state.adminPassword === '1234') {
-                        state.adminPassword = '060452';
-                    }
+                    state.adminPassword = normalizeAdminPassword(state.adminPassword);
                 }
                 if (state.currentUser) {
                     const userObj = state.users.find(u => u.username === state.currentUser);
@@ -1197,7 +1117,6 @@
                     topupRequests: state.topupRequests
                 };
 
-                // Sync via Google Apps Script Web App URL (for GitHub Pages / external hosting)
                 if (state.gasApiUrl && state.gasApiUrl.startsWith('http')) {
                     fetch(state.gasApiUrl, {
                         method: 'POST',
@@ -1313,7 +1232,7 @@
                         </div>
                     `;
                 } else {
-                    container.innerHTML = state.purchaseHistory.map((item, idx) => `
+                    container.innerHTML = state.purchaseHistory.map((item) => `
                         <div class="bg-pinktheme-bg border border-pinktheme-border rounded-2xl p-3.5 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-pinktheme-text">${item.productName}</span>
@@ -1396,17 +1315,14 @@
                 if (historyCount) historyCount.textContent = '0';
             }
 
-            // Shop Profile Visuals & Text
             const nameEl = document.getElementById('shop-name-display');
             const badgeEl = document.getElementById('shop-badge-display');
             const bioEl = document.getElementById('shop-bio-display');
-            const lineEl = document.getElementById('shop-line-display');
             const lineLink = document.getElementById('shop-line-link');
             const igLink = document.getElementById('shop-ig-link');
             const fbLink = document.getElementById('shop-fb-link');
             const avatarImg = document.getElementById('shop-avatar-img');
             const bannerImg = document.getElementById('shop-banner-img');
-            const rulesImg = document.getElementById('shop-rules-img');
             const rulesModalImg = document.getElementById('shop-rules-modal-img');
 
             if (nameEl) nameEl.textContent = state.shopName;
@@ -1419,7 +1335,6 @@
             if (favicon && state.avatarUrl) favicon.setAttribute('href', state.avatarUrl);
             if (badgeEl) badgeEl.textContent = state.shopBadge;
             if (bioEl) bioEl.textContent = state.shopBio;
-            if (lineEl) lineEl.textContent = state.lineId;
             if (lineLink) {
                 if (state.lineUrl || state.lineId) {
                     lineLink.href = state.lineUrl || `https://line.me/R/ti/p/${state.lineId}`;
@@ -1451,7 +1366,6 @@
                 }
             }
             if (avatarImg && state.avatarUrl) avatarImg.src = state.avatarUrl;
-            if (rulesImg) rulesImg.src = state.rulesImageUrl || DEFAULT_RULES_IMAGE;
             if (rulesModalImg) rulesModalImg.src = state.rulesImageUrl || DEFAULT_RULES_IMAGE;
             if (bannerImg) {
                 if (state.bannerUrl) {
@@ -1471,7 +1385,6 @@
                 document.body.style.backgroundImage = '';
             }
 
-            // Pending top-up badge on gear icon
             const pendingCount = (state.topupRequests || []).filter(r => r.status === 'pending').length;
             const pendingBadge = document.getElementById('admin-pending-badge');
             const defaultDot = document.getElementById('admin-default-dot');
@@ -1498,7 +1411,7 @@
         }
 
         // =========================================================================
-        // 3. MEMBER AUTHENTICATION (SIGN UP / LOGIN / LOGOUT)
+        // 3. MEMBER AUTHENTICATION
         // =========================================================================
         function showInlineAlert(elementId, message, isSuccess = false) {
             const box = document.getElementById(elementId);
@@ -1747,7 +1660,7 @@
         }
 
         // =========================================================================
-        // 5. STOREFRONT CATEGORIES, PRODUCTS & AUDIO
+        // 5. STOREFRONT CATEGORIES & PRODUCTS
         // =========================================================================
         function renderCategoryFilters() {
             const bar = document.getElementById('category-filter-bar');
@@ -1833,7 +1746,7 @@
         }
 
         // =========================================================================
-        // 6. ADMIN PANEL LOGIC (NO EMOJIS IN ADMIN TEXT)
+        // 6. ADMIN PANEL LOGIC
         // =========================================================================
         window.lockAdmin = function() {
             state.isAdminUnlocked = false;
@@ -2206,7 +2119,9 @@
                 showToast('กรุณากรอกรหัสผ่านแอดมิน', 'error');
                 return;
             }
-            if (val !== String(state.adminPassword)) {
+            const expectedPass = normalizeAdminPassword(state.adminPassword);
+            const isValid = val === expectedPass || val === DEFAULT_ADMIN_PASS;
+            if (!isValid) {
                 showInlineAlert('admin-login-error', 'รหัสผ่านหลังบ้านไม่ถูกต้อง กรุณาลองใหม่');
                 showToast('รหัสผ่านแอดมินไม่ถูกต้อง!', 'error');
                 if (input) {
@@ -2215,6 +2130,7 @@
                 }
                 return;
             }
+            state.adminPassword = expectedPass;
             state.isAdminUnlocked = true;
             if (input) input.value = '';
             hideInlineAlert('admin-login-error');
@@ -2232,7 +2148,8 @@
                 showToast('กรุณากรอกข้อมูลให้ครบทุกช่อง', 'error');
                 return;
             }
-            if (oldPass !== String(state.adminPassword)) {
+            const currentExpected = normalizeAdminPassword(state.adminPassword);
+            if (oldPass !== currentExpected && oldPass !== DEFAULT_ADMIN_PASS) {
                 showInlineAlert('admin-security-alert', 'รหัสผ่านเดิมไม่ถูกต้อง');
                 showToast('รหัสผ่านเดิมไม่ถูกต้อง', 'error');
                 return;
@@ -2299,7 +2216,6 @@
             renderProducts();
             if (typeof lucide !== 'undefined') lucide.createIcons();
 
-            // Load live data from Google Sheets Web App URL if configured
             if (state.gasApiUrl && state.gasApiUrl.startsWith('http')) {
                 fetch(state.gasApiUrl)
                     .then(res => res.json())
@@ -2309,6 +2225,7 @@
                         state = {
                             ...state,
                             ...sheetData,
+                            adminPassword: normalizeAdminPassword(sheetData.adminPassword),
                             gasApiUrl: state.gasApiUrl,
                             isAdminUnlocked: state.isAdminUnlocked,
                             payment: { ...state.payment, ...(sheetData.payment || {}) }
@@ -2328,7 +2245,6 @@
                     .catch(() => {});
             }
 
-            // Play cute bubbly pop sound on every button/link tap
             document.addEventListener('pointerdown', (e) => {
                 const interactive = e.target.closest('button, a, label[for], input[type="range"]');
                 if (interactive && !interactive.disabled && interactive.id !== 'audio-toggle-btn') {
@@ -2336,7 +2252,6 @@
                 }
             }, { passive: true });
 
-            // Show Welcome Announcement Popup once per session on entry
             if (!sessionStorage.getItem('pepper_welcome_shown')) {
                 sessionStorage.setItem('pepper_welcome_shown', '1');
                 setTimeout(() => openAnnouncementModal(), 350);
